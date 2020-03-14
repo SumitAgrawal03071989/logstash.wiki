@@ -6,4 +6,7 @@ While Logstash originally drove innovation in log collection, its capabilities e
 
 # The power of logstash 
 1. The ingestion workhorse for Elasticsearch and more
-2. 
+2. Pluggable pipeline architecture 
+3. Community extensible and developer-friendly plugin ecosystem
+
+![](https://www.elastic.co/guide/en/logstash/current/static/images/logstash.png)
