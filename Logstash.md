@@ -31,7 +31,7 @@ The -e flag enables you to specify a configuration directly from the command lin
 # Parsing logs with logstash
 In this section, you create a Logstash pipeline that uses Filebeat to take Apache web logs as input, parses those logs to create specific, named fields from the logs, and writes the parsed data to an Elasticsearch cluster. Rather than defining the pipeline configuration at the command line, you’ll define the pipeline in a config file.
 
-# Configuring Filebeat to Send Log Lines to Logstashedit
+# Configuring Filebeat to Send Log Lines to Logstash
 
 The Filebeat client is a lightweight, resource-friendly tool that collects logs from files on the server and forwards these logs to your Logstash instance for processing
 
@@ -52,4 +52,26 @@ output.logstash:
 sudo ./filebeat -e -c filebeat.yml -d "publish"
 ```
 4. Filebeat will attempt to connect on port 5044. Until Logstash starts with an active Beats plugin, there won’t be any answer on that port, so any messages you see regarding failure to connect on that port are normal for now.
+
+# Configuring Logstash for Filebeat Input
+[Reference ](https://www.elastic.co/guide/en/logstash/current/advanced-pipeline.html#configuring-filebeat)
+
+Next, you create a Logstash configuration pipeline that uses the Beats input plugin to receive events from Beats.
+
+The following text represents the skeleton of a configuration pipeline:
+
+```
+# The # character at the beginning of a line indicates a comment. Use
+# comments to describe your configuration.
+input {
+}
+# The filter part of this file is commented out to indicate that it is
+# optional.
+# filter {
+#
+# }
+output {
+}
+```
+
 
